@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::#content})}">
+<body>
+    <div id="content" class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4" th:text="${user.id} ? 'Edit User' : 'New User'">User Form</h2>
+            <form th:action="${user.id} ? @{/admin/users/update} : @{/admin/users}" th:object="${user}" method="post">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" th:field="*{username}" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" th:field="*{password}" th:required="${user.id == null}">
+                    <small th:if="${user.id}" class="form-text text-muted">Leave blank to keep current password.</small>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="roleName" class="form-label">Role</label>
+                    <select class="form-select" id="roleName" name="roleName" required>
+                        <option value="USER" th:selected="${user.roles != null and !user.roles.isEmpty() and user.roles.iterator().next().name == 'USER'}">USER</option>
+                        <option value="MANAGER" th:selected="${user.roles != null and !user.roles.isEmpty() and user.roles.iterator().next().name == 'MANAGER'}">MANAGER</option>
+                        <option value="ADMIN" th:selected="${user.roles != null and !user.roles.isEmpty() and user.roles.iterator().next().name == 'ADMIN'}">ADMIN</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="/admin" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::#content})}">
+<body>
+    <div id="content">
+        <h2>Shopping Cart</h2>
+        
+        <div th:if="${param.error}" class="alert alert-danger">
+            <span th:text="${param.error}">Error message</span>
+        </div>
+
+        <div th:if="${cart.items.empty}">
+            <p>Your cart is empty.</p>
+            <a href="/products" class="btn btn-primary">Continue Shopping</a>
+        </div>
+
+        <div th:if="${!cart.items.empty}">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${cart.items}">
+                        <td th:text="${item.product.name}">Product Name</td>
+                        <td th:text="${item.product.price}">100.00</td>
+                        <td th:text="${item.quantity}">1</td>
+                        <td th:text="${item.product.price * item.quantity}">100.00</td>
+                        <td>
+                            <a th:href="@{/cart/remove/{id}(id=${item.id})}" class="btn btn-sm btn-danger">Remove</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <form th:action="@{/cart/checkout}" method="post">
+                <button type="submit" class="btn btn-success">Checkout</button>
+                <a href="/products" class="btn btn-secondary">Continue Shopping</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

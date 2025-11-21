@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: layout(~{::#content})}">
+<body>
+    <div id="content">
+        <h2 class="mb-4">My Orders</h2>
+        <div th:if="${orders.empty}" class="alert alert-info">
+            You have no orders yet.
+        </div>
+        <table class="table table-striped" th:unless="${orders.empty}">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.id}">1</td>
+                    <td th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}">Date</td>
+                    <td th:text="${order.totalAmount}">100.00</td>
+                    <td th:text="${order.status}">PENDING</td>
+                    <td>
+                        <!-- Add link to order details if needed -->
+                        <span class="badge bg-secondary">View</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

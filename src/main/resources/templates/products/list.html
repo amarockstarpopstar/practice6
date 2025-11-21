@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: layout(~{::#content})}">
+<body>
+    <div id="content">
+        <h2 class="mb-4">Products</h2>
+        <div class="mb-3" sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+            <a href="/products/new" class="btn btn-success">Add New Product</a>
+        </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Category</th>
+                    <th>Brand</th>
+                    <th>Supplier</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="product : ${products}">
+                    <td th:text="${product.id}">1</td>
+                    <td th:text="${product.name}">Product Name</td>
+                    <td th:text="${product.price}">100.00</td>
+                    <td th:text="${product.quantity}">10</td>
+                    <td th:text="${product.category != null ? product.category.name : 'N/A'}">Category</td>
+                    <td th:text="${product.brand != null ? product.brand.name : 'N/A'}">Brand</td>
+                    <td th:text="${product.supplier != null ? product.supplier.name : 'N/A'}">Supplier</td>
+                    <td>
+                        <div sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+                            <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-sm btn-primary">Edit</a>
+                            <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                        </div>
+                        <div sec:authorize="isAuthenticated()">
+                             <form th:action="@{/cart/add}" method="post" class="d-inline" th:if="${product.quantity != null and product.quantity > 0}">
+                                <input type="hidden" name="productId" th:value="${product.id}">
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-sm btn-success">Add to Cart</button>
+                            </form>
+                            <span th:if="${product.quantity == null or product.quantity == 0}" class="badge bg-danger">Out of Stock</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
